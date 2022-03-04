@@ -9,6 +9,7 @@ jSQL is a locally instantiated database for Node.js. It provides basic functiona
 - [Execution](#Execution) - Registering a database directory
 - [Syntax](#Syntax) - jSQL syntax
 - [Conditions](#Conditions) - jSQL condition syntax
+- **[Restrictions](#Restrictions) - What can and cannot be done**
 
 ## Installation
 
@@ -161,3 +162,8 @@ The following is equivalent to ``WHERE username="user1" AND (password="pass1" OR
   }
 }
 ```
+
+## Restrictions
+
+- Spaces **should not** be used in statements or queries unless part of a string (wrapped in quotes), or an error may occur.
+- Columns/keys **should not** be named ``&`` or ``/``, or an error will occur when executing a statement or query with a condition in it. 
