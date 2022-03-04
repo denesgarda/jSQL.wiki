@@ -177,5 +177,4 @@ The following is equivalent to ``WHERE username="user1" AND (password="pass1" OR
 
 ## Restrictions
 
-- Spaces **should not** be used in statements or queries unless part of a string (wrapped in quotes), or an error may occur.
-- Columns/keys **should not** be named ``&`` or ``/``, or an error will occur when executing a statement or query with a condition in it. 
+- Spaces **should not** be used in statements or queries unless part of a string (wrapped in quotes), or an error may occur. 
