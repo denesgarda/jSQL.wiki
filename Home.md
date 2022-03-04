@@ -119,7 +119,7 @@ Getting everything under a [condition](#Conditions) in a table with the name "ac
 .|'main'|'accounts'|{ "username": [["user1"], [true]] }
 ```
 
-## Conditions
+### Conditions
 
 A "conditions" parameter is just a json object with certain parameters in it.
 
