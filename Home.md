@@ -107,10 +107,22 @@ Deleting everything under a [condition](#Conditions) in a table with the name "a
 -|'main'|'accounts'|{ "username": [["user1"], [true]] }
 ```
 
+Updating everything in a table with the name "accounts" in a schema with the name "main" to set "username" equal to "admin". A field can be set to ``undefined`` to delete it:
+
+```
+^|'main'|'accounts'|{ "username": "admin" }
+```
+
 Updating everything under a [condition](#Conditions) in a table with the name "accounts" in a schema with the name "main" to set "username" equal to "admin" where it is "user1". A field can be set to ``undefined`` to delete it:
 
 ```
 ^|'main'|'accounts'|{ "username": "admin" }|{ "username": [["user1"], [true]] }
+```
+
+Getting everything in a table with the name "accounts" in a schema with the name "main":
+
+```
+.|'main'|'accounts'
 ```
 
 Getting everything under a [condition](#Conditions) in a table with the name "accounts" in a schema with the name "main" where "username" is "user1":
