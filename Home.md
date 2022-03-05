@@ -37,6 +37,14 @@ const jSQL = require("jsql");
 const database = new jSQL.Database(__dirname + "/database");
 ```
 
+An optional boolean can be bassed in the ``Database`` constructor which turns backup on. When backup is on, every time a query is executed, it is logged in a ``query.log`` file in the database. Each log has an ID attached. It also creates a ``backups`` folder in the database if it doesn't exist, and puts the backup of the database excluding all directories and files named ``query.log`` in the ``backups`` folder with the according ID. The backup corresponding to the ID in the ``query.log`` file is saved as what the database looked like **before** the statement got executed. A database with backup on can be declared like this:
+
+```javascript
+const jSQL = require("jsql");
+
+const database = new jSQL.Database(__dirname + "/database", true);
+```
+
 ## Execution
 
 The ``execute`` function lets you execute queries on the database. jSQL uses [special syntax](#Syntax).
