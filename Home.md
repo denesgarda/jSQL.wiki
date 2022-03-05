@@ -9,6 +9,7 @@ jSQL is a locally instantiated database for Node.js. It provides basic functiona
 - [Execution](#Execution) - Registering a database directory
 - [Syntax](#Syntax) - jSQL syntax
 - [Conditions](#Conditions) - jSQL condition syntax
+- [Servers](#Servers) - Set up a jSQL server and client
 - **[Restrictions](#Restrictions) - What can and cannot be done**
 
 ## Installation
@@ -191,6 +192,50 @@ If a multidimensional object is to be referenced, use a "." to separate the laye
 }
 ```
 
+## Servers
+
+jSQL can be set up as a Node.js server.
+
+```javascript
+const jSQL = require("jsql");
+
+const database = new jSQL.Database(__dirname + "/database");
+
+const server = new jSQL.Server(database, 1540);
+
+server.start();
+```
+
+The ``jSQL.Server`` constructor takes two parameters. The first one is the database you'd like to serve, and the second one is the port to serve it on. **When ran, statements can be executed from the command line.** By default, there is a root user, found in ``server-config.json``. More users can be added in there.
+
+To connect using a client, do the following:
+
+```javascript
+const jSQL = require("jsql");
+
+const connector = new jSQL.Connector("localhost", 1540, "root", "root");
+```
+
+The ``jSQL.Connector`` constructor takes 4 parameters. The first is the server address, the second is the port, the third is the username, and the fourth is the password.
+
+To execute statements, do the following:
+
+```javascript
+connector.execute("+|table|'main'|'accounts'");
+```
+
+To execute queries and handle responses, do the following:
+
+```javascript
+connector.execute(".|'main'|'accounts'").then((accounts) => {
+    console.log(accounts);
+});
+```
+
+when executing a query, the ``execute`` function returns a promise, containing the result set.
+
 ## Restrictions
 
 - Columns/keys **cannot** have "." in their name, as the period is reserved for multidimensional object referencing.
+- If using ``jSQL.Server``, **Do not** use "~" in any names, as the tilda is reserved for server-client communication.
+- If using ``jSQL.Server``, Schemas **cannot** be named "server-config".
