@@ -97,7 +97,7 @@ Renaming a table from "accounts" to "profiles" in a schema with the name "main":
 ^|table|'main'|'accounts'|'profiles'
 ```
 
-Inserting an object (objects must be **one dimensional** json objects) into a table with the name "accounts" in a schema with the name "main":
+Inserting an object ([restrictions](#Restrictions) apply to naming) into a table with the name "accounts" in a schema with the name "main":
 
 ```
 +|'main'|'accounts'|{'username': 'user1', 'password': 'pass1'}
@@ -183,6 +183,14 @@ The following is equivalent to ``WHERE username="user1" AND (password="pass1" OR
 }
 ```
 
+If a multidimensional object is to be referenced, use a "." to separate the layers.
+
+```json
+{
+  "details.email": [ [ "user1@example.com" ], [ true ] ]
+}
+```
+
 ## Restrictions
 
-There are no restrictions yet.
+- Columns/keys **cannot** have "." in their name, as the period is reserved for multidimensional object referencing.
