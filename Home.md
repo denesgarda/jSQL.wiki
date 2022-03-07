@@ -206,7 +206,7 @@ const server = new jSQL.Server(database, 1540);
 server.start();
 ```
 
-The ``jSQL.Server`` constructor takes two parameters. The first one is the database you'd like to serve, and the second one is the port to serve it on. **When ran, statements can be executed from the command line.** By default, there is a root user, found in ``server-config.json``. More users can be added in there.
+The ``jSQL.Server`` constructor takes two parameters. The first one is the database you'd like to serve, and the second one is the port to serve it on. **When ran, statements can be executed from the command line.** By default, there is a root user, found in ``server-config.json``. More users can be added in there. Each user has a ``connect`` field, which can be filled with the IP addresses that you want that user to be able to connect from. By default, root has "'localhost'". To allow multiple IP addresses, the following can be used: "'localhost', '64.233.160.0', '66.102.0.0'". "'%'" can be used to allow a connection using that user from **any** IP address.
 
 To connect using a client, do the following:
 
